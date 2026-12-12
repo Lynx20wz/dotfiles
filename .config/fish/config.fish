@@ -25,6 +25,7 @@ alias yarc="yay -Ycc"
 alias zed="zeditor"
 alias ff="fastfetch"
 alias lg="lazygit"
+alias rmp="/bin/rm"
 alias rm="trash"
 alias ls="lsd"
 alias cat="bat"
@@ -49,6 +50,14 @@ function zd -a path -d "Find path using zoxide and open in file manager"
         exit
     end
 end
+
+# function zz -a path -d "Find path using zoxide and open in zed"
+#     set dir (zoxide query -- $path 2>/dev/null)
+#     if test $status -eq 0
+#         nohup zed "$dir" &>/dev/null & disown $last_pid
+#         exit
+#     end
+# end
 
 set -g fish_greeting (uptime -p)
 starship init fish | source
