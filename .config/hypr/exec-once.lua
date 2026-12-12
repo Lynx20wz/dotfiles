@@ -2,7 +2,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("kbuildsycoca6")
 
     hl.exec_cmd("wl-paste --watch cliphist store")
-    hl.exec_cmd("dunst & hyprpaper & waybar & tg-ws-proxy")
+    hl.exec_cmd("dunst & hyprpaper & waybar & tg-ws-proxy & hex start")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
 
     hl.exec_cmd("obsidian & super-productivity & thunderbird")

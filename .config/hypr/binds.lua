@@ -2,9 +2,10 @@ local mainMod      = "SUPER"
 local terminal     = "kitty"
 local fileManager  = "dolphin"
 local menu         = "rofi"
-local editor       = "gram"
+local editor       = "zeditor"
 local browser      = "firefox"
 
+-- source of key codes: https://github.com/xkbcommon/libxkbcommon/blob/master/include/xkbcommon/xkbcommon-keysyms.h
 local hyprshutdown = hl.bind(mainMod .. " + M",
     hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hyprshutdown:set_enabled(false)
@@ -18,7 +19,7 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + KP_Enter", hl.dsp.exec_cmd("qalculate-qt"))
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("qalculate-qt")) -- Return = Enter
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -72,8 +73,6 @@ hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd(terminal .. " -e btop"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(editor))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("AyuGram"))
-hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian"))
 
 -- rofi
 -- hl.bind("ALT + Space", hl.dsp.exec_cmd("~/.config/rofi/scripts/launcher_my"))
@@ -98,11 +97,15 @@ hl.bind("Print",
 -- stop music
 hl.bind("CTRL + ALT + KP_Insert", hl.dsp.exec_cmd("playerctl play-pause"))
 -- output change
-hl.bind("CTRL + ALT + KP_End",
+hl.bind("CTRL + ALT + Home",
     hl.dsp.exec_cmd("pactl set-default-sink alsa_output.usb-MV-SILICON_fifine_AM8_Pro_20190808-00.analog-stereo"))
-hl.bind("CTRL + ALT + KP_Down", hl.dsp.exec_cmd("pactl set-default-sink alsa_output.pci-0000_0f_00.6.analog-stereo"))
+hl.bind("CTRL + ALT + End", hl.dsp.exec_cmd("pactl set-default-sink alsa_output.pci-0000_0f_00.6.analog-stereo"))
 
 -- monitoring
-hl.bind("CTRL + ALT + KP_Page_Down", hl.dsp.exec_cmd("~/.local/bin/monitoring-switch toggle"))
+hl.bind("CTRL + ALT + Page_Down", hl.dsp.exec_cmd("~/.local/bin/monitoring-switch toggle"))
 
-hl.bind(mainMod .. " + Delete", hl.dsp.pass({ window = "class:^(com\\.obsproject\\.Studio)$" }))
+-- programm pass
+hl.bind(mainMod .. " + Pause", hl.dsp.pass({ window = "class:^(com\\.obsproject\\.Studio)$" }))
+hl.bind("ALT + Pause", hl.dsp.pass({ window = "class:^(com\\.obsproject\\.Studio)$" }))
+hl.bind("Pause", hl.dsp.pass({ window = "class:firefox$" }))
+hl.bind("ALT+grave", hl.dsp.global("anomaly.hex:dictation"))
