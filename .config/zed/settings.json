@@ -1,4 +1,24 @@
 {
+  "format_on_save": "modifications_if_available",
+  "git": {
+    "auto_fetch": {
+      "enabled": true
+    }
+  },
+  "vim_mode": false,
+  "diff_view_style": "split",
+  "context_servers": {
+    "mcp-server-github": {
+      "enabled": true,
+      "remote": false,
+      "settings": {},
+    },
+  },
+  "agent_servers": {
+    "opencode-v2": {
+      "type": "registry",
+    },
+  },
   "cursor_animation": {
     "enabled": true,
   },
@@ -24,7 +44,10 @@
   "lsp_document_colors": "inlay",
   "code_lens": "on",
   "project_panel": {
-    "hide_gitignore": true,
+    "bold_folder_labels": true,
+    "folder_indicator": "both",
+    "entry_spacing": "standard",
+    "hide_gitignore": false,
     "hide_hidden": false,
     "hide_root": true,
     "dock": "left",
@@ -49,7 +72,7 @@
 
   // UI
   "icon_theme": "Material Icon Theme",
-  "snippet_sort_order": "bottom",
+  "snippet_sort_order": "inline",
   "redact_private_values": false, // Check
   "auto_signature_help": false,
   "inline_code_actions": true,
@@ -104,45 +127,70 @@
   "mouse_wheel_zoom": true,
 
   // AI
-  "agent_servers": {
-    "qwen-code": {
-      "type": "custom",
-      "command": "qwen",
-      "args": ["--acp"],
-      "env": {},
-    },
-  },
   "agent": {
-    "sidebar_side": "right",
-    "dock": "right",
-    "default_profile": "write",
-    "default_model": {
-      "enable_thinking": false,
-      "provider": "llama.cpp",
-      "model": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
+    "commit_message_model": {
+      "provider": "ollama",
+      "model": "zeta2.1:latest",
+      "enable_thinking": false
     },
-    "favorite_models": [],
+    "default_profile": "ask",
+    "default_model": {
+      "provider": "ollama",
+      "model": "hf.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF:UD-Q4_K_S",
+      "enable_thinking": false,
+    },
+    "threads_sidebar": {
+      "position": "right",
+    },
+    "dock": "right",
+    "favorite_models": [
+      {
+        "provider": "opencode",
+        "model": "zen/deepseek-v4.1-flash-free",
+        "enable_thinking": true,
+        "effort": "low",
+      },
+      {
+        "provider": "ollama",
+        "model": "zeta2.1:latest",
+        "enable_thinking": false,
+      },
+    ],
     "model_parameters": [],
+  },
+
+  // Model providers
+  "language_models": {
+    "opencode": {
+      "available_models": [
+        {
+          "name": "deepseek-v4.1-flash-free",
+          "display_name": "DeepSeek V4.1 Flash Free",
+          "max_tokens": 1000000,
+          "max_output_tokens": 384000,
+          "protocol": "openai_chat",
+          "reasoning_effort_levels": ["low", "high", "max"],
+          "interleaved_reasoning": true,
+          "subscription": "zen",
+        },
+      ],
+    },
   },
 
   // Languages
   "languages": {
+    "JSON": { "format_on_save": "on" },
+    "JSONC": { "format_on_save": "on" },
     "Typst": {
-      "inlay_hints": {
-        "show_background": false,
-      },
+      "inlay_hints": { "show_background": false },
       "soft_wrap": "none",
     },
     "HTML": {
       "document_symbols": "off",
       "always_treat_brackets_as_autoclosed": true,
     },
-    "CSS": {
-      "tab_size": 2,
-    },
-    "XML": {
-      "tab_size": 2,
-    },
+    "CSS": { "tab_size": 2 },
+    "XML": { "tab_size": 2 },
     "Svelte": {
       "indent_guides": {
         "active_line_width": 3,
@@ -171,29 +219,43 @@
       "tab_size": 2,
     },
     "Python": {
-      "prettier": {
-        "allowed": false,
-      },
+      "prettier": { "allowed": false },
       "show_wrap_guides": true,
       "format_on_save": "on",
       "document_symbols": "on",
-      "inlay_hints": {
-        "enabled": true,
-      },
-      "indent_guides": {
-        "coloring": "indent_aware",
-      },
-      "code_actions_on_format": {
-        "source.organizeImports.ruff": true,
-      },
-      "formatter": {
-        "language_server": {
-          "name": "ruff",
+      "inlay_hints": { "enabled": true },
+      "indent_guides": { "coloring": "indent_aware" },
+      "language_servers": [
+        "ty",
+        "!basedpyright",
+        "ruff",
+        "!pyrefly",
+        "!pyright",
+        "!pylsp",
+      ],
+      "formatter": [
+        {
+          "language_server": { "name": "ruff" },
         },
-      },
+        { "code_action": "source.organizeImports.ruff" },
+      ],
     },
   },
   "lsp": {
+    "covhl": {
+      "settings": {
+        "enabled": true,
+        "showHover": true,
+        "showCodeLens": true,
+        "autoRefresh": true,
+        "alpha": 1,
+        "colors": {
+          "covered": "#2ecc71",
+          "uncovered": "rgba(231,76,60,0.35)",
+          "partial": "hsl(48, 89%, 50%)",
+        },
+      },
+    },
     "tinymist": {
       "initialization_options": {
         "preview": {
@@ -288,22 +350,24 @@
   // Others
   "cli_default_open_behavior": "new_window",
   "allow_rewrap": "in_comments",
-  "autosave": "on_focus_change",
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 500
+    }
+  },
   "calls": {
     "share_on_join": true,
   },
   "edit_predictions": {
-    "codestral": {
-      "model": "codestral-latest",
-    },
-    "ollama": {
-      "api_url": "http://localhost:8080",
-      "max_output_tokens": 32,
-      "prompt_format": "qwen",
-      "model": "qwen3.5:9b",
-    },
-    "mode": "eager",
     "provider": "zed",
+    "mode": "subtle",
+    "ollama": {
+      "api_url": "http://127.0.0.1:11434",
+      "model": "zeta2.1:latest",
+      "prompt_format": "zeta2_1",
+      "max_output_tokens": 512,
+      "prediction_debounce": 100,
+    },
   },
   "telemetry": {
     "diagnostics": false,
