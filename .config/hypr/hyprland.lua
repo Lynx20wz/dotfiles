@@ -1,3 +1,4 @@
+require("globals")
 require("binds")
 require("exec-once")
 require("envs")

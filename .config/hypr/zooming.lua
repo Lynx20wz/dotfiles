@@ -15,10 +15,10 @@ local function zoom(offset)
     hl.config({ cursor = { zoom_factor = current } })
 end
 
-hl.bind("SUPER + SHIFT + mouse:274", zoom)
-hl.bind("SUPER + SHIFT + mouse_up", function()
+hl.bind(MAINMOD .. " + SHIFT + mouse:274", zoom)
+hl.bind(MAINMOD .. " + SHIFT + mouse_up", function()
     zoom(0.5)
 end)
-hl.bind("SUPER + SHIFT + mouse_down", function()
+hl.bind(MAINMOD .. " + SHIFT + mouse_down", function()
     zoom(-0.5)
 end)

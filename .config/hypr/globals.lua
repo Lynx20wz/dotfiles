@@ -1,0 +1,2 @@
+MAINMOD            = "SUPER"
+BROWSER            = "waterfox"

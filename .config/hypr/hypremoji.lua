@@ -1,4 +1,4 @@
-hl.bind("SUPER + period", hl.dsp.exec_cmd("hypremoji"))
+hl.bind(MAINMOD .. " + period", hl.dsp.exec_cmd("hypremoji"))
 
 hl.window_rule( {
     name = "hypremoji",

@@ -27,8 +27,8 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name              = "firefox-pip",
-    match             = { class = "^firefox$", title = "^Picture-in-Picture$" },
+    name              = BROWSER .. "-pip",
+    match             = { class = BROWSER, title = "^Picture-in-Picture$" },
 
     float             = true,
     pin               = true,
@@ -62,7 +62,7 @@ hl.window_rule({
 
 hl.window_rule({
     name      = "9th workspace",
-    match     = { class = "^(com\\.ayugram\\.desktop|vesktop|firefox)$" },
+    match     = { class = "^(com\\.ayugram\\.desktop|vesktop|" .. BROWSER .. ")$" },
 
     workspace = "9",
 })
