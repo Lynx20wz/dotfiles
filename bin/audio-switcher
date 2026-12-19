@@ -1,6 +1,6 @@
 #!/bin/bash
 
-HEADPHONES="alsa_output.usb-MV-SILICON_fifine_AM8_Pro_20190808-00.analog-stereo"
+HEADPHONES="alsa_output.usb-C-Media_Electronics_Inc_MCHOSE_V9_Turbo__0123456789AB-01.analog-stereo"
 SPEAKERS="alsa_output.pci-0000_0f_00.6.analog-stereo"
 
 get_current_sink() {

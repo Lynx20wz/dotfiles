@@ -76,10 +76,10 @@
     "on-click": "pavucontrol",
   },
   "custom/audio": {
-    "exec": "/mnt/data/documents/dotfiles/.config/waybar/custom/audio-switcher.sh icon",
+    "exec": "~/.local/bin/audio-switcher icon",
     "return-type": "json",
     "interval": 3,
-    "on-click": "/mnt/data/documents/dotfiles/.config/waybar/custom/audio-switcher.sh switch",
+    "on-click": "~/.local/bin/audio-switcher switch",
     "tooltip": true,
   },
   "custom/obs": {

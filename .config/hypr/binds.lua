@@ -18,6 +18,7 @@ hl.bind(MAINMOD .. " + P", hl.dsp.window.pseudo())
 hl.bind(MAINMOD .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(MAINMOD .. " + M", hl.dsp.window.fullscreen())
 hl.bind(MAINMOD .. " + Return", hl.dsp.exec_cmd("qalculate-qt")) -- Return = Enter
+hl.bind(MAINMOD .. " + O", hl.dsp.exec_cmd(terminal .. " -e opencode"))
 
 -- Move focus with MAINMOD + arrow keys
 hl.bind(MAINMOD .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -95,9 +96,8 @@ hl.bind("Print",
 -- stop music
 hl.bind("CTRL + ALT + KP_Insert", hl.dsp.exec_cmd("playerctl play-pause"))
 -- output change
-hl.bind("CTRL + ALT + Home",
-    hl.dsp.exec_cmd("pactl set-default-sink alsa_output.usb-MV-SILICON_fifine_AM8_Pro_20190808-00.analog-stereo"))
-hl.bind("CTRL + ALT + End", hl.dsp.exec_cmd("pactl set-default-sink alsa_output.pci-0000_0f_00.6.analog-stereo"))
+hl.bind("CTRL + ALT + End",
+    hl.dsp.exec_cmd("~/.local/bin/audio-switcher switch"))
 
 -- monitoring
 hl.bind("CTRL + ALT + Page_Down", hl.dsp.exec_cmd("~/.local/bin/monitoring-switch toggle"))
