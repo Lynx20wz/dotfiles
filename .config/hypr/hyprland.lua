@@ -5,6 +5,7 @@ require("envs")
 require("window_rules")
 require("hypremoji")
 require("zooming")
+require("cursorblur")
 
 ------------------
 ---- MONITORS ----
